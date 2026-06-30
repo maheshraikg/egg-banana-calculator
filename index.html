@@ -5,92 +5,199 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EGG & BANANA Calculator</title>
     <style>
-        /* CSS for styling the website */
-        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; text-align: center; }
-        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
-        h1 { font-size: 22px; color: #333; }
-        .input-group { margin-bottom: 15px; text-align: left; }
-        label { font-weight: bold; display: block; margin-bottom: 5px; }
-        input[type="number"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 16px;}
-        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin: 5px; font-weight: bold;}
-        .btn-calc { background-color: #28a745; color: white; }
-        .btn-print { background-color: #007bff; color: white; }
-        .section { margin-top: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; text-align: left; }
-        .total { font-weight: bold; font-size: 18px; color: #d9534f; }
+        body { font-family: Arial, sans-serif; margin: 0; padding: 10px; background-color: #f8f9fa; font-size: 14px; }
+        .container { max-width: 800px; margin: auto; background: white; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
         
-        /* Hides the buttons when someone prints the page */
+        /* Headers */
+        .main-header { background-color: #d9534f; color: white; text-align: center; padding: 10px; font-weight: bold; border-radius: 5px 5px 0 0; }
+        .table-header-red { background-color: #c9302c; color: white; text-align: center; padding: 8px; font-weight: bold; }
+        .table-header-orange { background-color: #ec971f; color: white; text-align: center; padding: 8px; font-weight: bold; }
+        .table-header-blue { background-color: #337ab7; color: white; text-align: center; padding: 8px; font-weight: bold; }
+        .footer-banner { background-color: #d9edf7; border: 1px solid #bce8f1; color: #31708f; text-align: center; padding: 8px; font-weight: bold; margin-top: 10px; border-radius: 5px;}
+        
+        /* Input Section */
+        .input-section { background-color: #fff3cd; padding: 15px; text-align: center; border: 1px solid #ffeeba; border-bottom: none; }
+        .input-row { display: flex; justify-content: center; align-items: center; gap: 15px; flex-wrap: wrap; margin-bottom: 10px; }
+        .input-group { display: flex; align-items: center; gap: 5px; font-weight: bold;}
+        input[type="number"] { width: 80px; padding: 5px; border: 1px solid #ccc; text-align: center; }
+        
+        /* Buttons */
+        .btn { padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer; color: white; font-weight: bold; font-size: 14px; margin: 0 5px; }
+        .btn-calc { background-color: #337ab7; }
+        .btn-print { background-color: #5cb85c; }
+        
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+        th, td { border: 1px solid #333; padding: 6px 10px; text-align: center; }
+        .col-left { text-align: left; }
+        .bg-light { background-color: #f9f9f9; }
+        .bg-green { background-color: #dff0d8; font-weight: bold; }
+        .bg-blue { background-color: #d9edf7; font-weight: bold; }
+        .bg-yellow-green { background-color: #e4f0d0; font-weight: bold; }
+        .bg-dark-green { background-color: #8fbc8f; font-weight: bold; font-size: 16px;}
+        
+        /* WhatsApp Card */
+        .whatsapp-card { border: 1px solid #ccc; border-radius: 8px; padding: 15px; margin-top: 20px; display: flex; align-items: center; justify-content: space-between; background-color: white; flex-wrap: wrap; gap: 10px;}
+        .whatsapp-text h4 { margin: 0 0 5px 0; color: #333; font-size: 16px;}
+        .whatsapp-text p { margin: 0; color: #666; font-size: 12px;}
+        .btn-whatsapp { background-color: #25d366; color: white; text-decoration: none; padding: 10px 15px; border-radius: 20px; font-weight: bold; display: inline-block; text-align: center;}
+        
+        /* Print Styles */
         @media print {
-            .btn { display: none; }
-            body { background-color: white; }
-            .container { box-shadow: none; border: none; }
+            .btn, .whatsapp-card, .footer-banner { display: none; }
+            body { padding: 0; background-color: white; }
+            .container { box-shadow: none; max-width: 100%; }
+            .input-section { background-color: transparent; border: none; }
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>🥚🍌 EGG & BANANA ಪೌಷ್ಟಿಕ ಆಹಾರ ವೆಚ್ಚ ಲೆಕ್ಕಾಚಾರ</h1>
-    
-    <div class="input-group">
-        <label>ಮೊಟ್ಟೆ ಪಡೆಯುವ ಮಕ್ಕಳ ಸಂಖ್ಯೆ (Number of Eggs):</label>
-        <input type="number" id="eggCount" value="0" min="0">
-    </div>
-    
-    <div class="input-group">
-        <label>ಬಾಳೆಹಣ್ಣು ಪಡೆಯುವ ಮಕ್ಕಳ ಸಂಖ್ಯೆ (Number of Bananas):</label>
-        <input type="number" id="bananaCount" value="0" min="0">
+    <div class="main-header">
+        🥚🍌 EGG & BANANA ಪೌಷ್ಟಿಕ ಆಹಾರ ವೆಚ್ಚ ಲೆಕ್ಕಾಚಾರ ರಚನೆ
     </div>
 
-    <button class="btn btn-calc" onclick="calculate()">📊 ಲೆಕ್ಕ ಹಾಕಿ</button>
-    <button class="btn btn-print" onclick="window.print()">🖨️ Print</button>
-
-    <div class="section">
-        <h3>🥚 1 ರಿಂದ 10ನೇ ತರಗತಿಗಳಿಗೆ ಮೊಟ್ಟೆ</h3>
-        <p>ಒಟ್ಟು ವೆಚ್ಚ (Total Cost per egg): ₹ 6.00</p>
-        <p>ಮೊಟ್ಟೆ ಪಡೆಯುವ ಮಕ್ಕಳು: <span id="displayEggCount">0</span></p>
-        <p class="total">ಒಟ್ಟು ಮೊಟ್ಟೆ ವೆಚ್ಚ: ₹ <span id="totalEggCost">0.00</span></p>
+    <div class="input-section">
+        <div class="input-row">
+            <div class="input-group">
+                <label>ಮೊಟ್ಟೆ ಪಡೆಯುವ ಮಕ್ಕಳ ಸಂಖ್ಯೆ :</label>
+                <input type="number" id="eggCount" value="0" min="0">
+            </div>
+            <div class="input-group">
+                <label>ಬಾಳೆಹಣ್ಣು ಪಡೆಯುವ ಮಕ್ಕಳ ಸಂಖ್ಯೆ :</label>
+                <input type="number" id="bananaCount" value="0" min="0">
+            </div>
+        </div>
+        <div>
+            <button class="btn btn-calc" onclick="calculate()">📊 ಲೆಕ್ಕ ಹಾಕಿ</button>
+            <button class="btn btn-print" onclick="window.print()">🖨️ Print</button>
+        </div>
     </div>
 
-    <div class="section">
-        <h3>🍌 1 ರಿಂದ 10ನೇ ತರಗತಿಗಳಿಗೆ ಬಾಳೆಹಣ್ಣು</h3>
-        <p>ಒಟ್ಟು ವೆಚ್ಚ (Total Cost per banana): ₹ 6.00</p>
-        <p>ಬಾಳೆಹಣ್ಣು ಪಡೆಯುವ ಮಕ್ಕಳು: <span id="displayBananaCount">0</span></p>
-        <p class="total">ಒಟ್ಟು ಬಾಳೆಹಣ್ಣು ವೆಚ್ಚ: ₹ <span id="totalBananaCost">0.00</span></p>
+    <table>
+        <tr>
+            <td colspan="2" class="table-header-red">🥚 1 ರಿಂದ 10ನೇ ತರಗತಿಗಳಿಗೆ ಮೊಟ್ಟೆ ಪೌಷ್ಟಿಕ ಆಹಾರ</td>
+        </tr>
+        <tr style="background-color: #fcf8e3; font-weight: bold;">
+            <td>ಪೌಷ್ಟಿಕ ಆಹಾರ</td>
+            <td>ನಿಗದಿಪಡಿಸಿದ ಮೊತ್ತ</td>
+        </tr>
+        <tr class="bg-light">
+            <td class="col-left">ಮೊಟ್ಟೆ (ವಾರಕ್ಕೆ-1) ವಿತರಣೆ</td>
+            <td>₹ 5.00</td>
+        </tr>
+        <tr>
+            <td class="col-left">ಸಾಗಾಣಿಕೆ ವೆಚ್ಚ</td>
+            <td>₹ 0.20</td>
+        </tr>
+        <tr class="bg-light">
+            <td class="col-left">ಮೊಟ್ಟೆ ಬೇಯಿಸುವ ಇಂಧನ ಮತ್ತು ಇತರೆ ವೆಚ್ಚ</td>
+            <td>₹ 0.30</td>
+        </tr>
+        <tr>
+            <td class="col-left">ಮೊಟ್ಟೆ ಬೇಯಿಸುವ ಹೆಚ್ಚುವರಿ ವೆಚ್ಚ</td>
+            <td>₹ 0.50</td>
+        </tr>
+        <tr class="bg-green">
+            <td class="col-left">ಒಟ್ಟು ವೆಚ್ಚ</td>
+            <td>₹ 6.00</td>
+        </tr>
+        <tr class="bg-blue">
+            <td class="col-left">ಮೊಟ್ಟೆ ಪಡೆಯುವ ಮಕ್ಕಳು</td>
+            <td id="outEggCount">0</td>
+        </tr>
+        <tr class="bg-yellow-green">
+            <td class="col-left">ಒಟ್ಟು ಮೊಟ್ಟೆ ವೆಚ್ಚ</td>
+            <td>₹ <span id="outEggTotal">0.00</span></td>
+        </tr>
+    </table>
+
+    <table>
+        <tr>
+            <td colspan="2" class="table-header-orange">🍌 1 ರಿಂದ 10ನೇ ತರಗತಿಗಳಿಗೆ ಬಾಳೆಹಣ್ಣು ಪೌಷ್ಟಿಕ ಆಹಾರ</td>
+        </tr>
+        <tr style="background-color: #fcf8e3; font-weight: bold;">
+            <td>ಪೌಷ್ಟಿಕ ಆಹಾರ</td>
+            <td>ನಿಗದಿಪಡಿಸಿದ ಮೊತ್ತ</td>
+        </tr>
+        <tr class="bg-light">
+            <td class="col-left">ಮೊಟ್ಟೆ ಸೇವಿಸದ ಮಕ್ಕಳಿಗೆ ಬಾಳೆಹಣ್ಣು</td>
+            <td>₹ 5.80</td>
+        </tr>
+        <tr>
+            <td class="col-left">ಸಾಗಾಣಿಕೆ ವೆಚ್ಚ</td>
+            <td>₹ 0.20</td>
+        </tr>
+        <tr class="bg-green">
+            <td class="col-left">ಒಟ್ಟು ವೆಚ್ಚ</td>
+            <td>₹ 6.00</td>
+        </tr>
+        <tr class="bg-blue">
+            <td class="col-left">ಬಾಳೆಹಣ್ಣು ಪಡೆಯುವ ಮಕ್ಕಳು</td>
+            <td id="outBananaCount">0</td>
+        </tr>
+        <tr class="bg-yellow-green">
+            <td class="col-left">ಒಟ್ಟು ಬಾಳೆಹಣ್ಣು ವೆಚ್ಚ</td>
+            <td>₹ <span id="outBananaTotal">0.00</span></td>
+        </tr>
+    </table>
+
+    <table>
+        <tr>
+            <td colspan="2" class="table-header-blue">📊 ಅಂತಿಮ ಒಟ್ಟು ಲೆಕ್ಕಾಚಾರ</td>
+        </tr>
+        <tr class="bg-light" style="font-weight: bold;">
+            <td class="col-left">ಒಟ್ಟು ಮಕ್ಕಳು</td>
+            <td id="outTotalChildren">0</td>
+        </tr>
+        <tr class="bg-dark-green">
+            <td class="col-left">ಒಟ್ಟು ಮೊತ್ತ</td>
+            <td>₹ <span id="outGrandTotal">0.00</span></td>
+        </tr>
+    </table>
+
+    <div class="footer-banner">
+        🌐 SCHOOL RESOURCE CENTER
     </div>
 
-    <div class="section" style="background-color: #e9ecef;">
-        <h3>📊 ಅಂತಿಮ ಒಟ್ಟು ಲೆಕ್ಕಾಚಾರ</h3>
-        <p>ಒಟ್ಟು ಮಕ್ಕಳು (Total Children): <span id="totalChildren">0</span></p>
-        <p class="total">ಒಟ್ಟು ಮೊತ್ತ (Grand Total): ₹ <span id="grandTotal">0.00</span></p>
+    <div class="whatsapp-card">
+        <div class="whatsapp-text">
+            <h4>📚 KSPSTADK Study Materials</h4>
+            <p>Follow the kspstadk.com - Study Meterials - Karnataka channel for daily updates.</p>
+        </div>
+        <a href="https://whatsapp.com/channel/0029Vb6YV2qKWEKlKjsNEZ3h" target="_blank" class="btn-whatsapp">
+            💚 Join WhatsApp Channel
+        </a>
     </div>
+
 </div>
 
 <script>
     function calculate() {
         const costPerItem = 6.00;
 
-        // Get numbers from the inputs (if empty, default to 0)
+        // Get values
         let eggs = parseInt(document.getElementById('eggCount').value) || 0;
         let bananas = parseInt(document.getElementById('bananaCount').value) || 0;
 
-        // Do the math
+        // Calculate
         let totalEggCost = eggs * costPerItem;
         let totalBananaCost = bananas * costPerItem;
         let grandTotal = totalEggCost + totalBananaCost;
         let totalChildren = eggs + bananas;
 
-        // Update the screen with the results
-        document.getElementById('displayEggCount').innerText = eggs;
-        document.getElementById('totalEggCost').innerText = totalEggCost.toFixed(2);
+        // Display Data
+        document.getElementById('outEggCount').innerText = eggs;
+        document.getElementById('outEggTotal').innerText = totalEggCost.toFixed(2);
         
-        document.getElementById('displayBananaCount').innerText = bananas;
-        document.getElementById('totalBananaCost').innerText = totalBananaCost.toFixed(2);
+        document.getElementById('outBananaCount').innerText = bananas;
+        document.getElementById('outBananaTotal').innerText = totalBananaCost.toFixed(2);
         
-        document.getElementById('totalChildren').innerText = totalChildren;
-        document.getElementById('grandTotal').innerText = grandTotal.toFixed(2);
+        document.getElementById('outTotalChildren').innerText = totalChildren;
+        document.getElementById('outGrandTotal').innerText = grandTotal.toFixed(2);
     }
 </script>
 
 </body>
-          </html>
-          
+</html>
