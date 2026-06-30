@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EGG & BANANA Calculator</title>
+    <style>
+        /* CSS for styling the website */
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f9; text-align: center; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { font-size: 22px; color: #333; }
+        .input-group { margin-bottom: 15px; text-align: left; }
+        label { font-weight: bold; display: block; margin-bottom: 5px; }
+        input[type="number"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 16px;}
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; margin: 5px; font-weight: bold;}
+        .btn-calc { background-color: #28a745; color: white; }
+        .btn-print { background-color: #007bff; color: white; }
+        .section { margin-top: 20px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; text-align: left; }
+        .total { font-weight: bold; font-size: 18px; color: #d9534f; }
+        
+        /* Hides the buttons when someone prints the page */
+        @media print {
+            .btn { display: none; }
+            body { background-color: white; }
+            .container { box-shadow: none; border: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🥚🍌 EGG & BANANA ಪೌಷ್ಟಿಕ ಆಹಾರ ವೆಚ್ಚ ಲೆಕ್ಕಾಚಾರ</h1>
+    
+    <div class="input-group">
+        <label>ಮೊಟ್ಟೆ ಪಡೆಯುವ ಮಕ್ಕಳ ಸಂಖ್ಯೆ (Number of Eggs):</label>
+        <input type="number" id="eggCount" value="0" min="0">
+    </div>
+    
+    <div class="input-group">
+        <label>ಬಾಳೆಹಣ್ಣು ಪಡೆಯುವ ಮಕ್ಕಳ ಸಂಖ್ಯೆ (Number of Bananas):</label>
+        <input type="number" id="bananaCount" value="0" min="0">
+    </div>
+
+    <button class="btn btn-calc" onclick="calculate()">📊 ಲೆಕ್ಕ ಹಾಕಿ</button>
+    <button class="btn btn-print" onclick="window.print()">🖨️ Print</button>
+
+    <div class="section">
+        <h3>🥚 1 ರಿಂದ 10ನೇ ತರಗತಿಗಳಿಗೆ ಮೊಟ್ಟೆ</h3>
+        <p>ಒಟ್ಟು ವೆಚ್ಚ (Total Cost per egg): ₹ 6.00</p>
+        <p>ಮೊಟ್ಟೆ ಪಡೆಯುವ ಮಕ್ಕಳು: <span id="displayEggCount">0</span></p>
+        <p class="total">ಒಟ್ಟು ಮೊಟ್ಟೆ ವೆಚ್ಚ: ₹ <span id="totalEggCost">0.00</span></p>
+    </div>
+
+    <div class="section">
+        <h3>🍌 1 ರಿಂದ 10ನೇ ತರಗತಿಗಳಿಗೆ ಬಾಳೆಹಣ್ಣು</h3>
+        <p>ಒಟ್ಟು ವೆಚ್ಚ (Total Cost per banana): ₹ 6.00</p>
+        <p>ಬಾಳೆಹಣ್ಣು ಪಡೆಯುವ ಮಕ್ಕಳು: <span id="displayBananaCount">0</span></p>
+        <p class="total">ಒಟ್ಟು ಬಾಳೆಹಣ್ಣು ವೆಚ್ಚ: ₹ <span id="totalBananaCost">0.00</span></p>
+    </div>
+
+    <div class="section" style="background-color: #e9ecef;">
+        <h3>📊 ಅಂತಿಮ ಒಟ್ಟು ಲೆಕ್ಕಾಚಾರ</h3>
+        <p>ಒಟ್ಟು ಮಕ್ಕಳು (Total Children): <span id="totalChildren">0</span></p>
+        <p class="total">ಒಟ್ಟು ಮೊತ್ತ (Grand Total): ₹ <span id="grandTotal">0.00</span></p>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const costPerItem = 6.00;
+
+        // Get numbers from the inputs (if empty, default to 0)
+        let eggs = parseInt(document.getElementById('eggCount').value) || 0;
+        let bananas = parseInt(document.getElementById('bananaCount').value) || 0;
+
+        // Do the math
+        let totalEggCost = eggs * costPerItem;
+        let totalBananaCost = bananas * costPerItem;
+        let grandTotal = totalEggCost + totalBananaCost;
+        let totalChildren = eggs + bananas;
+
+        // Update the screen with the results
+        document.getElementById('displayEggCount').innerText = eggs;
+        document.getElementById('totalEggCost').innerText = totalEggCost.toFixed(2);
+        
+        document.getElementById('displayBananaCount').innerText = bananas;
+        document.getElementById('totalBananaCost').innerText = totalBananaCost.toFixed(2);
+        
+        document.getElementById('totalChildren').innerText = totalChildren;
+        document.getElementById('grandTotal').innerText = grandTotal.toFixed(2);
+    }
+</script>
+
+</body>
+          </html>
+          
